@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Landing Page | GioTech - Soluciones Tecnológicas</title>
+  <meta name="description" content="Demo interactivo de landing page de alto impacto diseñado por GioTech - Soluciones Tecnológicas.">
+  <meta name="theme-color" content="#060b1a">
+  <link rel="icon" type="image/png" href="../image/logo_icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    :root {
+      --lp: #0066ff;
+      --lo: #ff6b35;
+      --lp-light: rgba(0,102,255,0.15);
+      --lo-light: rgba(255,107,53,0.15);
+    }
+    .hero-landing {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #020b1a 0%, #041230 50%, #060820 100%);
+      display: flex; align-items: center;
+      padding: 7rem 0 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-landing::before {
+      content:''; position:absolute; top:-200px; right:-200px;
+      width:600px; height:600px;
+      background: radial-gradient(circle, rgba(0,102,255,0.12) 0%, transparent 70%);
+      border-radius:50%;
+    }
+    .hero-landing::after {
+      content:''; position:absolute; bottom:-150px; left:-150px;
+      width:500px; height:500px;
+      background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+      border-radius:50%;
+    }
+    .badge-lp { background:var(--lp-light); border:1px solid rgba(0,102,255,0.4); color:#60a5fa; padding:0.4rem 1.2rem; border-radius:50px; font-size:0.85rem; font-weight:600; display:inline-block; margin-bottom:1.5rem; }
+    .btn-lp { background:linear-gradient(135deg,#0066ff,#0088ff); border:none; color:#fff; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; font-size:1rem; }
+    .btn-lp:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,102,255,0.5); color:#fff; }
+    .btn-lo { background:linear-gradient(135deg,#ff6b35,#ff8c5a); border:none; color:#fff; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; font-size:1rem; }
+    .btn-lo:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(255,107,53,0.5); color:#fff; }
+    .email-capture { display:flex; gap:0; max-width:480px; }
+    .email-input { flex:1; background:rgba(255,255,255,0.08); border:1px solid rgba(0,102,255,0.4); border-right:none; color:#fff; padding:0.85rem 1.2rem; border-radius:50px 0 0 50px; font-family:'Poppins',sans-serif; font-size:0.95rem; }
+    .email-input:focus { outline:none; border-color:#0066ff; background:rgba(255,255,255,0.12); }
+    .email-input::placeholder { color:rgba(255,255,255,0.4); }
+    .email-btn { background:linear-gradient(135deg,#0066ff,#0088ff); border:none; color:#fff; font-weight:700; padding:0.85rem 1.5rem; border-radius:0 50px 50px 0; cursor:pointer; font-family:'Poppins',sans-serif; white-space:nowrap; transition:all 0.3s; }
+    .email-btn:hover { background:linear-gradient(135deg,#0055dd,#0077ee); }
+    .trust-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:50px; padding:0.4rem 1rem; font-size:0.82rem; color:var(--text-secondary); }
+    .feature-block { padding: 5rem 0; }
+    .feature-img { width:100%; border-radius:20px; object-fit:cover; height:380px; }
+    .step-circle { width:64px; height:64px; background:linear-gradient(135deg,#0066ff,#0088ff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; color:#fff; margin:0 auto 1.2rem; flex-shrink:0; }
+    .pricing-card { background:var(--bg-card); border:1px solid rgba(0,102,255,0.2); border-radius:20px; padding:2.5rem; height:100%; transition:all 0.3s; }
+    .pricing-card.featured { border-color:#0066ff; box-shadow:0 0 40px rgba(0,102,255,0.25); transform:scale(1.03); }
+    .pricing-card:hover { transform:translateY(-6px); border-color:#0066ff; }
+    .pricing-card.featured:hover { transform:scale(1.03) translateY(-6px); }
+    .pricing-badge { background:linear-gradient(135deg,#0066ff,#ff6b35); color:#fff; padding:0.3rem 1rem; border-radius:20px; font-size:0.8rem; font-weight:700; display:inline-block; margin-bottom:1rem; }
+    .faq-item .accordion-button { background:var(--bg-card); color:#fff; font-weight:600; border:none; }
+    .faq-item .accordion-button:not(.collapsed) { background:rgba(0,102,255,0.1); color:#60a5fa; box-shadow:none; }
+    .faq-item .accordion-button::after { filter:invert(1); }
+    .faq-item .accordion-body { background:var(--bg-card); color:var(--text-secondary); border-top:1px solid rgba(0,102,255,0.15); }
+    .faq-item { border:1px solid rgba(0,102,255,0.2); border-radius:12px; overflow:hidden; margin-bottom:0.75rem; }
+    .testimonial-lp { background:var(--bg-card); border:1px solid rgba(0,102,255,0.2); border-radius:16px; padding:2rem; height:100%; }
+    .cta-section { background:linear-gradient(135deg,rgba(0,102,255,0.15),rgba(255,107,53,0.1)); border:1px solid rgba(0,102,255,0.25); border-radius:24px; padding:4rem 3rem; text-align:center; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-giotech" aria-label="Navegación principal">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="navbar-brand-group">
+        <button type="button" class="navbar-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ver logo oficial de GioTech">
+          <img src="../image/logo_icon.png" alt="Isotipo GioTech" class="navbar-logo-img">
+        </button>
+        <a href="../index.html" class="navbar-brand-link">
+          <span class="navbar-brand-text">Gio<span>Tech</span></span>
+          <span class="navbar-brand-sub">Soluciones Tecnológicas</span>
+        </a>
+      </div>
+      <!-- Enlaces desktop -->
+      <div class="d-none d-lg-flex gap-2 align-items-center flex-shrink-0">
+        <a href="../index.html#servicios" class="nav-link-custom">Servicios</a>
+        <a href="../index.html#demos" class="nav-link-custom">Demos Web</a>
+        <a href="../index.html#cotizador" class="nav-link-custom">Cotizar</a>
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general"><i class="bi bi-whatsapp"></i>WhatsApp</button>
+      </div>
+      <!-- Controles móviles -->
+      <div class="d-flex d-lg-none align-items-center">
+        <button class="navbar-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navMobile" aria-controls="navMobile" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Menú móvil desplegable -->
+    <div class="collapse" id="navMobile">
+      <div class="navbar-mobile-menu">
+        <a href="../index.html#servicios" class="navbar-mobile-link"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Servicios</a>
+        <a href="../index.html#demos" class="navbar-mobile-link"><i class="bi bi-laptop me-2"></i>Demos Web</a>
+        <a href="../index.html#cotizador" class="navbar-mobile-link"><i class="bi bi-chat-dots-fill me-2"></i>Cotizar</a>
+        <div class="pt-2 pb-1">
+          <button type="button" class="btn-whatsapp w-100" data-wa="general"><i class="bi bi-whatsapp"></i>Contactar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- DEMO BANNER -->
+<div class="container mt-4">
+  <div class="demo-banner">
+    <div class="demo-banner-text"><i class="bi bi-eye-fill me-2" style="color:var(--accent-blue)"></i><strong>Demo:</strong> Asi se veria tu landing page profesional</div>
+    <button class="btn-whatsapp" onclick="openWhatsApp(WA_MESSAGES.landing)" style="padding:0.5rem 1.2rem;font-size:0.85rem"><i class="bi bi-whatsapp me-1"></i>Quiero una igual</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-landing">
+  <div class="container position-relative" style="z-index:1">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9">
+        <div class="badge-lp"><i class="bi bi-lightning-charge-fill me-1"></i>FlowApp — Gestion de equipos inteligente</div>
+        <h1 style="font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem">
+          Gestiona tu equipo con<br><span style="background:linear-gradient(135deg,#0066ff,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">inteligencia real</span>
+        </h1>
+        <p style="font-size:1.15rem;color:var(--text-secondary);margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto">
+          La plataforma que unifica tareas, comunicacion y reportes en un solo lugar. Aumenta la productividad de tu equipo hasta un 60% desde el primer dia.
+        </p>
+        <div class="email-capture mx-auto mb-3">
+          <input type="email" class="email-input" placeholder="tu@empresa.com">
+          <button class="email-btn" onclick="openWhatsApp(WA_MESSAGES.landing)"><i class="bi bi-arrow-right me-1"></i>Empezar gratis</button>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:2rem">Sin tarjeta de credito. Prueba gratuita de 14 dias.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <div class="trust-badge"><i class="bi bi-building-fill" style="color:#0066ff"></i>500+ empresas</div>
+          <div class="trust-badge"><i class="bi bi-star-fill" style="color:#f59e0b"></i>4.9 / 5 estrellas</div>
+          <div class="trust-badge"><i class="bi bi-headset" style="color:#0066ff"></i>Soporte 24/7</div>
+          <div class="trust-badge"><i class="bi bi-shield-check-fill" style="color:#22c55e"></i>ISO 27001</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feature-block" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-lp"><i class="bi bi-stars me-1"></i>Caracteristicas</div>
+      <h2 class="section-title">Todo lo que necesitas en <span style="color:#60a5fa">un solo lugar</span></h2>
+    </div>
+    <!-- Feature 1 -->
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Gestion de tareas" class="feature-img">
+      </div>
+      <div class="col-lg-6">
+        <div class="badge-lp" style="margin-bottom:1rem"><i class="bi bi-check2-circle me-1"></i>Gestion de tareas</div>
+        <h3 style="font-size:1.9rem;font-weight:800;margin-bottom:1rem">Organiza proyectos con <span style="color:#60a5fa">claridad total</span></h3>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem">Crea tableros Kanban, asigna tareas, establece prioridades y haz seguimiento del progreso en tiempo real. Tu equipo siempre sabe que hacer y cuando.</p>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.75rem">
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Tableros Kanban y listas de tareas</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Asignacion y seguimiento de responsables</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Fechas limite y recordatorios automaticos</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Feature 2 -->
+    <div class="row align-items-center g-5 mb-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Comunicacion" class="feature-img">
+      </div>
+      <div class="col-lg-6">
+        <div class="badge-lp" style="margin-bottom:1rem;background:var(--lo-light);border-color:rgba(255,107,53,0.4);color:#fb923c"><i class="bi bi-chat-dots-fill me-1"></i>Comunicacion</div>
+        <h3 style="font-size:1.9rem;font-weight:800;margin-bottom:1rem">Comunicacion <span style="color:#fb923c">sin fricciones</span></h3>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem">Chats por proyecto, videollamadas integradas y notificaciones inteligentes. Elimina los correos interminables y centraliza toda la comunicacion.</p>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.75rem">
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#ff6b35;flex-shrink:0"></i>Canales de chat por proyecto y equipo</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#ff6b35;flex-shrink:0"></i>Videollamadas HD integradas</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#ff6b35;flex-shrink:0"></i>Notificaciones inteligentes sin spam</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Feature 3 -->
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Reportes" class="feature-img">
+      </div>
+      <div class="col-lg-6">
+        <div class="badge-lp" style="margin-bottom:1rem"><i class="bi bi-bar-chart-fill me-1"></i>Reportes</div>
+        <h3 style="font-size:1.9rem;font-weight:800;margin-bottom:1rem">Datos que impulsan <span style="color:#60a5fa">decisiones</span></h3>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem">Dashboards en tiempo real, reportes automaticos y metricas de productividad. Toma decisiones basadas en datos, no en suposiciones.</p>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.75rem">
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Dashboards personalizables en tiempo real</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Reportes automaticos semanales y mensuales</li>
+          <li style="display:flex;align-items:center;gap:0.75rem;color:var(--text-secondary)"><i class="bi bi-check-circle-fill" style="color:#0066ff;flex-shrink:0"></i>Exportacion a PDF, Excel y Google Sheets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-lp"><i class="bi bi-play-circle-fill me-1"></i>Como funciona</div>
+      <h2 class="section-title">Empieza en <span style="color:#60a5fa">3 pasos simples</span></h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="step-circle">1</div>
+        <h5 style="font-weight:700;margin-bottom:0.75rem">Crea tu cuenta</h5>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7">Registrate en menos de 2 minutos. Sin tarjeta de credito, sin compromisos. Acceso inmediato a todas las funciones.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="step-circle" style="background:linear-gradient(135deg,#ff6b35,#ff8c5a)">2</div>
+        <h5 style="font-weight:700;margin-bottom:0.75rem">Invita a tu equipo</h5>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7">Agrega a tus colaboradores con un simple enlace. Asigna roles y permisos segun las necesidades de cada miembro.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="step-circle">3</div>
+        <h5 style="font-weight:700;margin-bottom:0.75rem">Empieza a producir</h5>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7">Crea proyectos, asigna tareas y comienza a ver resultados desde el primer dia. La productividad se dispara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-lp"><i class="bi bi-tag-fill me-1"></i>Planes</div>
+      <h2 class="section-title">Elige el plan <span style="color:#60a5fa">perfecto</span> para ti</h2>
+      <p class="section-subtitle">Todos los planes incluyen soporte tecnico y actualizaciones gratuitas</p>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4">
+        <div class="pricing-card">
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">Basico</div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem">Ideal para freelancers y equipos pequenos de hasta 5 personas.</p>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Hasta 5 usuarios</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>10 proyectos activos</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>5 GB almacenamiento</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Soporte por email</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.2);font-size:0.88rem"><i class="bi bi-x-circle-fill"></i>Reportes avanzados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.2);font-size:0.88rem"><i class="bi bi-x-circle-fill"></i>API access</li>
+          </ul>
+          <button class="btn-whatsapp w-100 justify-content-center" onclick="openWhatsApp(WA_MESSAGES.landing)" style="font-size:0.9rem">Consultar precio</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card featured">
+          <div class="pricing-badge"><i class="bi bi-star-fill me-1"></i>Mas popular</div>
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">Pro</div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem">Para equipos en crecimiento que necesitan mas potencia y control.</p>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Hasta 25 usuarios</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Proyectos ilimitados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>50 GB almacenamiento</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Soporte prioritario 24/7</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#0066ff"></i>Reportes avanzados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.2);font-size:0.88rem"><i class="bi bi-x-circle-fill"></i>API access</li>
+          </ul>
+          <button class="btn-lp w-100 justify-content-center" onclick="openWhatsApp(WA_MESSAGES.landing)" style="font-size:0.9rem">Consultar precio</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card">
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">Empresarial</div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem">Solucion completa para grandes organizaciones con necesidades avanzadas.</p>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>Usuarios ilimitados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>Proyectos ilimitados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>Almacenamiento ilimitado</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>Soporte dedicado 24/7</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>Reportes avanzados</li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:var(--text-secondary);font-size:0.88rem"><i class="bi bi-check-circle-fill" style="color:#ff6b35"></i>API access completo</li>
+          </ul>
+          <button class="btn-lo w-100 justify-content-center" onclick="openWhatsApp(WA_MESSAGES.landing)" style="font-size:0.9rem">Consultar precio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-lp"><i class="bi bi-question-circle-fill me-1"></i>FAQ</div>
+      <h2 class="section-title">Preguntas <span style="color:#60a5fa">frecuentes</span></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+          <div class="faq-item">
+            <div class="accordion-item" style="background:transparent;border:none">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Puedo cancelar mi suscripcion en cualquier momento?</button></h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Si, puedes cancelar tu suscripcion en cualquier momento sin penalizaciones. Tu cuenta permanecera activa hasta el final del periodo pagado y no se realizaran cargos adicionales.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="accordion-item" style="background:transparent;border:none">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Mis datos estan seguros en FlowApp?</button></h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Absolutamente. Utilizamos cifrado AES-256 para todos los datos en reposo y TLS 1.3 para datos en transito. Cumplimos con ISO 27001 y GDPR. Tus datos nunca son compartidos con terceros.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="accordion-item" style="background:transparent;border:none">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Hay un limite de proyectos en el plan gratuito?</button></h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">El plan de prueba gratuita de 14 dias incluye acceso completo al plan Pro sin restricciones. Al finalizar, puedes elegir el plan que mejor se adapte a tus necesidades.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="accordion-item" style="background:transparent;border:none">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Puedo integrar FlowApp con otras herramientas?</button></h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Si, FlowApp se integra con mas de 50 herramientas populares: Slack, Google Workspace, Microsoft 365, Zoom, GitHub, Jira, Trello y muchas mas. El plan Empresarial incluye acceso completo a la API.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="accordion-item" style="background:transparent;border:none">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Ofrecen capacitacion para el equipo?</button></h2>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Si, todos los planes incluyen acceso a nuestra academia online con mas de 50 tutoriales en video. Los planes Pro y Empresarial incluyen sesiones de onboarding en vivo con nuestro equipo de Customer Success.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Mas de <span style="color:#60a5fa">500 equipos</span> ya confian en FlowApp</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-lp">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem">"FlowApp cambio completamente como trabajamos. Pasamos de emails interminables a tener todo organizado. La productividad subio un 55% en el primer mes."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&q=80" alt="Usuario" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Diego Ramirez</div><div style="color:var(--text-secondary);font-size:0.78rem">CTO, StartupCo</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-lp">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem">"La mejor inversion que hemos hecho. El soporte es excepcional y las actualizaciones constantes demuestran que el equipo escucha a sus usuarios."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" alt="Usuario" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Sofia Mendez</div><div style="color:var(--text-secondary);font-size:0.78rem">PM, AgenciaDigital</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-lp">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem">"Gestionamos 15 proyectos simultaneos con un equipo de 30 personas. FlowApp hace que todo fluya sin caos. No podria imaginar trabajar sin el."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=60&q=80" alt="Usuario" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Camilo Vargas</div><div style="color:var(--text-secondary);font-size:0.78rem">Director, ConsultGroup</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="cta-section">
+      <h2 style="font-size:2.2rem;font-weight:800;margin-bottom:1rem">Listo para transformar tu equipo?</h2>
+      <p style="color:var(--text-secondary);font-size:1.05rem;max-width:500px;margin:0 auto 2rem">Unete a mas de 500 empresas que ya aumentaron su productividad con FlowApp. Empieza gratis hoy.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <button class="btn-lp" onclick="openWhatsApp(WA_MESSAGES.landing)"><i class="bi bi-whatsapp me-1"></i>Solicitar demo</button>
+        <button class="btn-lo" onclick="openWhatsApp(WA_MESSAGES.landing)"><i class="bi bi-arrow-right me-1"></i>Empezar gratis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-giotech">
+  <div class="container">
+    <div class="mb-2">
+      <button type="button" class="footer-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ampliar logo oficial de GioTech">
+        <img src="../image/logo_giotech.png" alt="GioTech - Soluciones Tecnológicas" class="footer-logo-img">
+      </button>
+    </div>
+    <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" class="footer-signature-img">
+    <p class="footer-text mt-2">Desarrollo Web &middot; Aplicaciones &middot; Soporte Técnico &middot; Videovigilancia &middot; Soluciones Tecnológicas</p>
+    <p class="footer-text">GioTech — Soluciones Tecnológicas &copy; <span class="footer-year"></span></p>
+    <div class="mt-3 d-flex gap-4 justify-content-center flex-wrap">
+      <a href="../index.html" class="footer-link" style="color:var(--text-accent)"><i class="bi bi-house-fill me-1"></i>Inicio</a>
+      <a href="#" class="footer-link" data-wa="general" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 320 375 3954</a>
+      <a href="#" class="footer-link" data-wa="general" data-wa-num="secondary" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 310 483 9052</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGO OFICIAL -->
+<div class="modal fade" id="logoModal" tabindex="-1" aria-labelledby="logoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:520px">
+    <div class="modal-content modal-giotech-content">
+      <div class="modal-header modal-giotech-header">
+        <div>
+          <h5 class="modal-title" id="logoModalLabel" style="font-weight:800;font-size:1.1rem">GioTech — Soluciones Tecnológicas</h5>
+          <div style="color:var(--text-secondary);font-size:0.82rem">George Moreno &middot; Ingeniero de Sistemas</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body modal-giotech-body">
+        <img src="../image/logo_giotech.png" alt="Logo oficial GioTech" style="max-width:100%;max-height:240px;width:auto;filter:drop-shadow(0 0 24px rgba(139,92,246,0.45))">
+        <div class="mt-4 pt-3" style="border-top:1px solid rgba(139,92,246,0.18)">
+          <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" style="max-width:260px;width:100%;height:auto">
+        </div>
+      </div>
+      <div class="modal-footer modal-giotech-footer">
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general" data-bs-dismiss="modal"><i class="bi bi-whatsapp"></i>Contactar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="whatsapp-float" data-wa="general" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir chat con Georgina, asesora virtual"><i class="bi bi-chat-heart-fill"></i></button>
+<div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat con Georgina, asesora virtual">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar"><i class="bi bi-person-hearts"></i></div>
+      <div><div class="chatbot-name">Georgina</div><div class="chatbot-status">Asesora virtual &middot; GioTech</div></div>
+    </div>
+    <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Cerrar chat"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/whatsapp.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/chatbot.js"></script>
+
+</body>
+</html>

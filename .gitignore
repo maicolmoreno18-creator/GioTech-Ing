@@ -1,0 +1,18 @@
+# Backups manuales
+backup_*/
+
+# Editor
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (si se agrega build system en el futuro)
+node_modules/
+dist/
+.cache/

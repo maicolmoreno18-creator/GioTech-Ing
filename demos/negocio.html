@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Negocio Local | GioTech - Soluciones Tecnológicas</title>
+  <meta name="description" content="Demo interactivo para negocio local con catálogo, horarios, ubicación y contacto directo por GioTech.">
+  <meta name="theme-color" content="#060b1a">
+  <link rel="icon" type="image/png" href="../image/logo_icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    :root { --gr:#2d6a4f; --or:#f77f00; --gr-light:rgba(45,106,79,0.2); --or-light:rgba(247,127,0,0.15); }
+    .hero-negocio { padding:5rem 0; background:linear-gradient(135deg,#050e08 0%,#0a1f12 100%); }
+    .badge-gr { background:var(--gr-light); border:1px solid rgba(45,106,79,0.5); color:#52b788; padding:0.4rem 1.2rem; border-radius:50px; font-size:0.85rem; font-weight:600; display:inline-block; margin-bottom:1.5rem; }
+    .btn-gr { background:linear-gradient(135deg,#2d6a4f,#40916c); border:none; color:#fff; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-gr:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(45,106,79,0.5); color:#fff; }
+    .btn-or { background:linear-gradient(135deg,#f77f00,#f99b2a); border:none; color:#fff; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-or:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(247,127,0,0.5); color:#fff; }
+    .category-card { background:var(--bg-card); border:1px solid rgba(45,106,79,0.2); border-radius:16px; padding:2rem; text-align:center; transition:all 0.3s; cursor:pointer; text-decoration:none; color:inherit; display:block; }
+    .category-card:hover { border-color:#2d6a4f; transform:translateY(-6px); box-shadow:0 20px 40px rgba(45,106,79,0.2); color:inherit; }
+    .cat-icon { width:64px; height:64px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 1rem; }
+    .product-card-neg { background:var(--bg-card); border:1px solid rgba(45,106,79,0.15); border-radius:14px; overflow:hidden; transition:all 0.3s; height:100%; }
+    .product-card-neg:hover { border-color:#2d6a4f; transform:translateY(-5px); box-shadow:0 15px 35px rgba(45,106,79,0.2); }
+    .product-img-neg { width:100%; height:200px; object-fit:cover; }
+    .product-body-neg { padding:1.2rem; }
+    .service-neg { background:var(--bg-card); border:1px solid rgba(247,127,0,0.2); border-radius:16px; padding:1.8rem; text-align:center; transition:all 0.3s; }
+    .service-neg:hover { border-color:#f77f00; transform:translateY(-4px); }
+    .promo-neg { background:linear-gradient(135deg,#2d6a4f,#1b4332); border-radius:20px; padding:3rem; text-align:center; position:relative; overflow:hidden; }
+    .promo-neg::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:rgba(247,127,0,0.1); border-radius:50%; }
+    .hours-neg th { background:rgba(45,106,79,0.15); color:#52b788; font-weight:600; border-color:rgba(45,106,79,0.2); }
+    .hours-neg td { border-color:rgba(255,255,255,0.06); color:var(--text-secondary); }
+    .hours-neg tr:hover td { background:rgba(45,106,79,0.05); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-giotech" aria-label="Navegación principal">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="navbar-brand-group">
+        <button type="button" class="navbar-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ver logo oficial de GioTech">
+          <img src="../image/logo_icon.png" alt="Isotipo GioTech" class="navbar-logo-img">
+        </button>
+        <a href="../index.html" class="navbar-brand-link">
+          <span class="navbar-brand-text">Gio<span>Tech</span></span>
+          <span class="navbar-brand-sub">Soluciones Tecnológicas</span>
+        </a>
+      </div>
+      <!-- Enlaces desktop -->
+      <div class="d-none d-lg-flex gap-2 align-items-center flex-shrink-0">
+        <a href="../index.html#servicios" class="nav-link-custom">Servicios</a>
+        <a href="../index.html#demos" class="nav-link-custom">Demos Web</a>
+        <a href="../index.html#cotizador" class="nav-link-custom">Cotizar</a>
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general"><i class="bi bi-whatsapp"></i>WhatsApp</button>
+      </div>
+      <!-- Controles móviles -->
+      <div class="d-flex d-lg-none align-items-center">
+        <button class="navbar-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navMobile" aria-controls="navMobile" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Menú móvil desplegable -->
+    <div class="collapse" id="navMobile">
+      <div class="navbar-mobile-menu">
+        <a href="../index.html#servicios" class="navbar-mobile-link"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Servicios</a>
+        <a href="../index.html#demos" class="navbar-mobile-link"><i class="bi bi-laptop me-2"></i>Demos Web</a>
+        <a href="../index.html#cotizador" class="navbar-mobile-link"><i class="bi bi-chat-dots-fill me-2"></i>Cotizar</a>
+        <div class="pt-2 pb-1">
+          <button type="button" class="btn-whatsapp w-100" data-wa="general"><i class="bi bi-whatsapp"></i>Contactar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- DEMO BANNER -->
+<div class="container mt-4">
+  <div class="demo-banner">
+    <div class="demo-banner-text"><i class="bi bi-eye-fill me-2" style="color:var(--accent-blue)"></i><strong>Demo:</strong> Asi se veria tu pagina de negocio local profesional</div>
+    <button class="btn-whatsapp" onclick="openWhatsApp(WA_MESSAGES.negocio)" style="padding:0.5rem 1.2rem;font-size:0.85rem"><i class="bi bi-whatsapp me-1"></i>Quiero una igual</button>
+  </div>
+</div>
+
+<!-- HERO SPLIT -->
+<section class="hero-negocio">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="badge-gr"><i class="bi bi-shop-window me-1"></i>Ferreteria El Tornillo</div>
+        <h1 style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.15;margin-bottom:1.2rem">
+          Todo para tu <span style="color:#52b788">construccion</span> y <span style="color:#f77f00">hogar</span>
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);margin-bottom:2rem;line-height:1.8">
+          Mas de 20 anos siendo el aliado de constructores, electricistas, plomeros y duenos de casa. Encontraras todo lo que necesitas con la mejor asesoria tecnica.
+        </p>
+        <div class="d-flex gap-3 flex-wrap mb-4">
+          <a href="#productos" class="btn-gr"><i class="bi bi-grid-fill me-1"></i>Ver Productos</a>
+          <a href="#" onclick="openWhatsApp(WA_MESSAGES.negocio);return false;" class="btn-or"><i class="bi bi-whatsapp me-1"></i>Consultar precio</a>
+        </div>
+        <div class="d-flex gap-4 flex-wrap">
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill" style="color:#52b788"></i><span style="color:var(--text-secondary);font-size:0.9rem">Envio a domicilio</span></div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill" style="color:#52b788"></i><span style="color:var(--text-secondary);font-size:0.9rem">Garantia en productos</span></div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill" style="color:#52b788"></i><span style="color:var(--text-secondary);font-size:0.9rem">Asesoria tecnica</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Ferreteria El Tornillo" style="width:100%;border-radius:20px;object-fit:cover;height:420px;border:2px solid rgba(45,106,79,0.3)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-gr"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Categorias</div>
+      <h2 class="section-title">Encuentra lo que <span style="color:#52b788">necesitas</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(45,106,79,0.2);color:#52b788"><i class="bi bi-tools"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Herramientas</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Manuales y electricas</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(247,127,0,0.15);color:#f77f00"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Electricidad</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Cables y accesorios</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(45,106,79,0.2);color:#52b788"><i class="bi bi-droplet-fill"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Plomeria</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Tuberias y grifos</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(247,127,0,0.15);color:#f77f00"><i class="bi bi-brush-fill"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Pintura</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Pinturas y brochas</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(45,106,79,0.2);color:#52b788"><i class="bi bi-building-fill"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Construccion</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Cemento y bloques</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#productos" class="category-card">
+          <div class="cat-icon" style="background:rgba(247,127,0,0.15);color:#f77f00"><i class="bi bi-flower1"></i></div>
+          <div style="font-weight:700;font-size:0.9rem">Jardineria</div>
+          <div style="color:var(--text-secondary);font-size:0.78rem;margin-top:0.3rem">Plantas y herramientas</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section style="padding:5rem 0" id="productos">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-gr"><i class="bi bi-star-fill me-1"></i>Productos destacados</div>
+      <h2 class="section-title">Los mas <span style="color:#52b788">vendidos</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&q=80" alt="Taladro" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Taladro Percutor 750W</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Ideal para concreto y madera. Incluye set de brocas.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio del Taladro Percutor 750W')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=400&q=80" alt="Pintura" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Pintura Vinilica 4L</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Alta cobertura, lavable. Disponible en 50+ colores.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio de la Pintura Vinilica 4L')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=80" alt="Llave" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Set Llaves Mixtas 12pz</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Acero cromo-vanadio. Medidas 8mm a 22mm.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio del Set Llaves Mixtas')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80" alt="Cable" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Cable THHN 12 AWG</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Rollo 100m. Certificado RETIE. Varios colores.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio del Cable THHN 12 AWG')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" alt="Manguera" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Manguera Jardin 25m</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Reforzada, anti-torsion. Incluye pistola de riego.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio de la Manguera Jardin 25m')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=400&q=80" alt="Cemento" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Cemento Gris 50kg</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Cemento Portland tipo I. Resistencia 3000 PSI.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio del Cemento Gris 50kg')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Grifo" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Grifo Monocomando</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Acero inoxidable. Para lavamanos y cocina.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio del Grifo Monocomando')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card-neg">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=400&q=80" alt="Escalera" class="product-img-neg">
+          <div class="product-body-neg">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">Escalera Aluminio 6m</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.75rem">Extensible, antideslizante. Capacidad 150kg.</div>
+            <button class="btn-or w-100 justify-content-center" style="font-size:0.8rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero consultar el precio de la Escalera Aluminio 6m')"><i class="bi bi-whatsapp me-1"></i>Consultar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section style="padding:0 0 5rem">
+  <div class="container">
+    <div class="promo-neg">
+      <div class="badge-gr" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff;margin-bottom:1rem"><i class="bi bi-percent me-1"></i>Oferta especial</div>
+      <h2 style="font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:0.75rem">
+        Descuentos en <span style="color:#f77f00">herramientas electricas</span>
+      </h2>
+      <p style="color:rgba(255,255,255,0.75);font-size:1.05rem;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto">
+        Esta semana: hasta 25% de descuento en taladros, pulidoras y sierras circulares de las mejores marcas.
+      </p>
+      <button class="btn-or" onclick="openWhatsApp('Hola, vi la oferta de herramientas electricas en Ferreteria El Tornillo y quiero mas informacion')">
+        <i class="bi bi-whatsapp me-1"></i>Aprovechar oferta
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-gr"><i class="bi bi-gear-fill me-1"></i>Servicios</div>
+      <h2 class="section-title">Mas que una <span style="color:#52b788">ferreteria</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="service-neg">
+          <div style="width:60px;height:60px;background:var(--or-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#f77f00;margin:0 auto 1.2rem"><i class="bi bi-truck"></i></div>
+          <h6 style="font-weight:700;margin-bottom:0.5rem">Delivery Express</h6>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6">Entregamos en tu obra o domicilio en menos de 2 horas dentro de la ciudad. Pedidos minimos aplican.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-neg">
+          <div style="width:60px;height:60px;background:var(--gr-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#52b788;margin:0 auto 1.2rem"><i class="bi bi-person-check-fill"></i></div>
+          <h6 style="font-weight:700;margin-bottom:0.5rem">Asesoramiento Tecnico</h6>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6">Nuestros expertos te ayudan a elegir los materiales correctos para tu proyecto. Asesoria sin costo.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-neg">
+          <div style="width:60px;height:60px;background:var(--or-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#f77f00;margin:0 auto 1.2rem"><i class="bi bi-shield-check-fill"></i></div>
+          <h6 style="font-weight:700;margin-bottom:0.5rem">Garantia Total</h6>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6">Todos nuestros productos tienen garantia del fabricante. Cambiamos o devolvemos sin preguntas.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-neg">
+          <div style="width:60px;height:60px;background:var(--gr-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#52b788;margin:0 auto 1.2rem"><i class="bi bi-wrench-adjustable-circle-fill"></i></div>
+          <h6 style="font-weight:700;margin-bottom:0.5rem">Instalacion</h6>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6">Contamos con tecnicos certificados para instalacion electrica, plomeria y carpinteria.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACION Y HORARIOS -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div class="badge-gr"><i class="bi bi-clock-fill me-1"></i>Horarios de atencion</div>
+        <h2 class="section-title">Cuando <span style="color:#52b788">visitarnos</span></h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#2d6a4f,#f77f00);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <div class="table-responsive">
+          <table class="table hours-neg">
+            <thead><tr><th>Dia</th><th>Horario</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Lunes - Viernes</td><td>7:00 AM - 6:00 PM</td><td><span style="background:rgba(34,197,94,0.15);color:#22c55e;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:600">Abierto</span></td></tr>
+              <tr><td>Sabado</td><td>7:00 AM - 4:00 PM</td><td><span style="background:rgba(34,197,94,0.15);color:#22c55e;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:600">Abierto</span></td></tr>
+              <tr><td>Domingo</td><td>8:00 AM - 1:00 PM</td><td><span style="background:rgba(245,158,11,0.15);color:#f59e0b;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:600">Medio dia</span></td></tr>
+              <tr><td>Festivos</td><td>8:00 AM - 12:00 PM</td><td><span style="background:rgba(245,158,11,0.15);color:#f59e0b;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:600">Medio dia</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="badge-gr"><i class="bi bi-geo-alt-fill me-1"></i>Ubicacion</div>
+        <h2 class="section-title">Donde <span style="color:#52b788">encontrarnos</span></h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#2d6a4f,#f77f00);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <div style="background:var(--bg-card);border:1px solid rgba(45,106,79,0.2);border-radius:16px;padding:2rem">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-geo-alt-fill" style="color:#52b788;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Direccion principal</div><div style="color:var(--text-secondary);font-size:0.9rem">Carrera 30 #45-67, Barrio Industrial, Bogota</div></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-telephone-fill" style="color:#f77f00;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Teléfono</div><div style="color:var(--text-secondary);font-size:0.9rem">+57 320 375 3954 / +57 310 483 9052</div></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-whatsapp" style="color:#25d366;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">WhatsApp</div><div style="color:var(--text-secondary);font-size:0.9rem">+57 320 375 3954 — Pedidos y consultas</div></div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-car-front-fill" style="color:#52b788;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Parqueadero</div><div style="color:var(--text-secondary);font-size:0.9rem">Parqueadero gratuito para clientes. Acceso por la carrera 30.</div></div>
+          </div>
+          <div class="mt-3">
+            <button class="btn-gr w-100 justify-content-center" onclick="openWhatsApp(WA_MESSAGES.negocio)"><i class="bi bi-whatsapp me-2"></i>Contactar ahora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-giotech">
+  <div class="container">
+    <div class="mb-2">
+      <button type="button" class="footer-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ampliar logo oficial de GioTech">
+        <img src="../image/logo_giotech.png" alt="GioTech - Soluciones Tecnológicas" class="footer-logo-img">
+      </button>
+    </div>
+    <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" class="footer-signature-img">
+    <p class="footer-text mt-2">Desarrollo Web &middot; Aplicaciones &middot; Soporte Técnico &middot; Videovigilancia &middot; Soluciones Tecnológicas</p>
+    <p class="footer-text">GioTech — Soluciones Tecnológicas &copy; <span class="footer-year"></span></p>
+    <div class="mt-3 d-flex gap-4 justify-content-center flex-wrap">
+      <a href="../index.html" class="footer-link" style="color:var(--text-accent)"><i class="bi bi-house-fill me-1"></i>Inicio</a>
+      <a href="#" class="footer-link" data-wa="general" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 320 375 3954</a>
+      <a href="#" class="footer-link" data-wa="general" data-wa-num="secondary" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 310 483 9052</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGO OFICIAL -->
+<div class="modal fade" id="logoModal" tabindex="-1" aria-labelledby="logoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:520px">
+    <div class="modal-content modal-giotech-content">
+      <div class="modal-header modal-giotech-header">
+        <div>
+          <h5 class="modal-title" id="logoModalLabel" style="font-weight:800;font-size:1.1rem">GioTech — Soluciones Tecnológicas</h5>
+          <div style="color:var(--text-secondary);font-size:0.82rem">George Moreno &middot; Ingeniero de Sistemas</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body modal-giotech-body">
+        <img src="../image/logo_giotech.png" alt="Logo oficial GioTech" style="max-width:100%;max-height:240px;width:auto;filter:drop-shadow(0 0 24px rgba(139,92,246,0.45))">
+        <div class="mt-4 pt-3" style="border-top:1px solid rgba(139,92,246,0.18)">
+          <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" style="max-width:260px;width:100%;height:auto">
+        </div>
+      </div>
+      <div class="modal-footer modal-giotech-footer">
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general" data-bs-dismiss="modal"><i class="bi bi-whatsapp"></i>Contactar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="whatsapp-float" data-wa="general" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir chat con Georgina, asesora virtual"><i class="bi bi-chat-heart-fill"></i></button>
+<div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat con Georgina, asesora virtual">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar"><i class="bi bi-person-hearts"></i></div>
+      <div><div class="chatbot-name">Georgina</div><div class="chatbot-status">Asesora virtual &middot; GioTech</div></div>
+    </div>
+    <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Cerrar chat"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/whatsapp.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/chatbot.js"></script>
+
+</body>
+</html>

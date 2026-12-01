@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Tienda Online | GioTech - Soluciones Tecnológicas</title>
+  <meta name="description" content="Demo interactivo de tienda online con catálogo, carrito de compras y pedidos por WhatsApp por GioTech.">
+  <meta name="theme-color" content="#060b1a">
+  <link rel="icon" type="image/png" href="../image/logo_icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    :root { --pk:#e91e8c; --dk:#1a1a2e; --pk-light:rgba(233,30,140,0.15); }
+    .hero-tienda {
+      min-height:100vh;
+      background:linear-gradient(135deg,rgba(26,26,46,0.9) 0%,rgba(40,10,30,0.85) 100%),
+                 url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=80') center/cover no-repeat;
+      display:flex; align-items:center; padding:7rem 0 5rem;
+    }
+    .badge-pk { background:var(--pk-light); border:1px solid rgba(233,30,140,0.4); color:#f472b6; padding:0.4rem 1.2rem; border-radius:50px; font-size:0.85rem; font-weight:600; display:inline-block; margin-bottom:1.5rem; }
+    .btn-pk { background:linear-gradient(135deg,#e91e8c,#f43f9a); border:none; color:#fff; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-pk:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(233,30,140,0.5); color:#fff; }
+    .btn-pk-outline { background:transparent; border:2px solid #e91e8c; color:#f472b6; font-weight:600; padding:0.8rem 2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-pk-outline:hover { background:#e91e8c; color:#fff; transform:translateY(-2px); }
+    .product-card { background:var(--bg-card); border:1px solid rgba(233,30,140,0.15); border-radius:16px; overflow:hidden; transition:all 0.3s; }
+    .product-card:hover { transform:translateY(-6px); border-color:#e91e8c; box-shadow:0 20px 40px rgba(233,30,140,0.2); }
+    .product-img { width:100%; height:240px; object-fit:cover; }
+    .product-body { padding:1.2rem; }
+    .product-name { font-weight:700; font-size:0.95rem; margin-bottom:0.5rem; }
+    .product-price { color:#f472b6; font-weight:700; font-size:1.1rem; margin-bottom:1rem; }
+    .btn-cart { background:var(--pk-light); border:1px solid rgba(233,30,140,0.3); color:#f472b6; font-weight:600; padding:0.5rem 1rem; border-radius:8px; font-size:0.82rem; cursor:pointer; transition:all 0.3s; font-family:'Poppins',sans-serif; }
+    .btn-cart:hover { background:#e91e8c; color:#fff; }
+    .btn-view { background:transparent; border:1px solid rgba(255,255,255,0.15); color:var(--text-secondary); font-weight:500; padding:0.5rem 1rem; border-radius:8px; font-size:0.82rem; cursor:pointer; transition:all 0.3s; font-family:'Poppins',sans-serif; }
+    .btn-view:hover { border-color:#e91e8c; color:#f472b6; }
+    .cart-badge { background:#e91e8c; color:#fff; border-radius:50%; width:20px; height:20px; font-size:0.7rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; position:absolute; top:-6px; right:-6px; }
+    .nav-tabs-pk .nav-link { color:var(--text-secondary); border:none; border-bottom:2px solid transparent; padding:0.75rem 1.5rem; font-weight:600; background:transparent; transition:all 0.3s; }
+    .nav-tabs-pk .nav-link.active { color:#f472b6; border-bottom-color:#e91e8c; background:transparent; }
+    .nav-tabs-pk .nav-link:hover { color:#f472b6; }
+    .nav-tabs-pk { border-bottom:1px solid rgba(233,30,140,0.2); }
+    .promo-banner { background:linear-gradient(135deg,#e91e8c,#9c1a5e); border-radius:20px; padding:3rem; text-align:center; position:relative; overflow:hidden; }
+    .promo-banner::before { content:''; position:absolute; top:-50px; right:-50px; width:200px; height:200px; background:rgba(255,255,255,0.05); border-radius:50%; }
+    .offcanvas-cart { background:var(--bg-card); border-left:1px solid rgba(233,30,140,0.3); }
+    .cart-item { background:rgba(255,255,255,0.04); border:1px solid rgba(233,30,140,0.15); border-radius:12px; padding:1rem; margin-bottom:0.75rem; }
+    .newsletter-section { background:linear-gradient(135deg,rgba(233,30,140,0.1),rgba(26,26,46,0.8)); border:1px solid rgba(233,30,140,0.2); border-radius:20px; padding:3rem; text-align:center; }
+    .testimonial-tienda { background:var(--bg-card); border:1px solid rgba(233,30,140,0.15); border-radius:16px; padding:1.8rem; height:100%; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-giotech" aria-label="Navegación principal">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="navbar-brand-group">
+        <button type="button" class="navbar-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ver logo oficial de GioTech">
+          <img src="../image/logo_icon.png" alt="Isotipo GioTech" class="navbar-logo-img">
+        </button>
+        <a href="../index.html" class="navbar-brand-link">
+          <span class="navbar-brand-text">Gio<span>Tech</span></span>
+          <span class="navbar-brand-sub">Soluciones Tecnológicas</span>
+        </a>
+      </div>
+      <!-- Enlaces desktop -->
+      <div class="d-none d-lg-flex gap-2 align-items-center flex-shrink-0">
+        <a href="../index.html#servicios" class="nav-link-custom">Servicios</a>
+        <a href="../index.html#demos" class="nav-link-custom">Demos Web</a>
+        <a href="../index.html#cotizador" class="nav-link-custom">Cotizar</a>
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general"><i class="bi bi-whatsapp"></i>WhatsApp</button>
+      </div>
+      <!-- Controles móviles -->
+      <div class="d-flex d-lg-none align-items-center">
+        <button class="navbar-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navMobile" aria-controls="navMobile" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Menú móvil desplegable -->
+    <div class="collapse" id="navMobile">
+      <div class="navbar-mobile-menu">
+        <a href="../index.html#servicios" class="navbar-mobile-link"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Servicios</a>
+        <a href="../index.html#demos" class="navbar-mobile-link"><i class="bi bi-laptop me-2"></i>Demos Web</a>
+        <a href="../index.html#cotizador" class="navbar-mobile-link"><i class="bi bi-chat-dots-fill me-2"></i>Cotizar</a>
+        <div class="pt-2 pb-1">
+          <button type="button" class="btn-whatsapp w-100" data-wa="general"><i class="bi bi-whatsapp"></i>Contactar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- DEMO BANNER -->
+<div class="container mt-4">
+  <div class="demo-banner">
+    <div class="demo-banner-text"><i class="bi bi-eye-fill me-2" style="color:var(--accent-blue)"></i><strong>Demo:</strong> Asi se veria tu tienda online profesional</div>
+    <button class="btn-whatsapp" onclick="openWhatsApp(WA_MESSAGES.tienda)" style="padding:0.5rem 1.2rem;font-size:0.85rem"><i class="bi bi-whatsapp me-1"></i>Quiero una igual</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-tienda">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <div class="badge-pk"><i class="bi bi-stars me-1"></i>Nueva Coleccion 2025</div>
+        <h1 style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.2rem">
+          LUXE <span style="color:#f472b6">Fashion</span><br>
+          <span style="font-size:0.6em;color:var(--text-secondary);font-weight:400">Moda que define tu estilo</span>
+        </h1>
+        <p style="font-size:1.1rem;color:var(--text-secondary);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto">
+          Descubre las ultimas tendencias en moda. Piezas exclusivas disenadas para quienes viven la moda con pasion.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="#catalogo" class="btn-pk"><i class="bi bi-bag-heart-fill me-1"></i>Ver Coleccion</a>
+          <a href="#" onclick="openWhatsApp(WA_MESSAGES.tienda);return false;" class="btn-pk-outline"><i class="bi bi-whatsapp me-1"></i>Contactar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGO CON TABS -->
+<section style="padding:5rem 0" id="catalogo">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="badge-pk"><i class="bi bi-grid-fill me-1"></i>Catalogo</div>
+      <h2 class="section-title">Nuestra <span style="color:#f472b6">Coleccion</span></h2>
+    </div>
+    <ul class="nav nav-tabs-pk justify-content-center mb-4" id="catalogoTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mujer" type="button"><i class="bi bi-person-dress me-1"></i>Mujer</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hombre" type="button"><i class="bi bi-person me-1"></i>Hombre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#accesorios" type="button"><i class="bi bi-gem me-1"></i>Accesorios</button></li>
+    </ul>
+    <div class="tab-content">
+      <!-- MUJER -->
+      <div class="tab-pane fade show active" id="mujer">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=80" alt="Vestido" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Vestido Floral Primavera</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Vestido Floral Primavera')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Blusa" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Blusa Elegante Seda</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Blusa Elegante Seda')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Falda" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Falda Midi Plisada</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Falda Midi Plisada')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&q=80" alt="Conjunto" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Conjunto Casual Chic</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Conjunto Casual Chic')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- HOMBRE -->
+      <div class="tab-pane fade" id="hombre">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80" alt="Camisa" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Camisa Oxford Premium</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Camisa Oxford Premium')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4f7b?w=400&q=80" alt="Pantalon" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Pantalon Slim Fit</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Pantalon Slim Fit')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Chaqueta" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Chaqueta Casual Urban</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Chaqueta Casual Urban')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?w=400&q=80" alt="Polo" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Polo Clasico Pique</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Polo Clasico Pique')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ACCESORIOS -->
+      <div class="tab-pane fade" id="accesorios">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bolso" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Bolso Cuero Premium</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Bolso Cuero Premium')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Reloj" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Reloj Minimalista Gold</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Reloj Minimalista Gold')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&q=80" alt="Gafas" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Gafas Sol Retro</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Gafas Sol Retro')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="product-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=400&q=80" alt="Collar" class="product-img">
+              <div class="product-body">
+                <div class="product-name">Collar Perlas Naturales</div>
+                <div class="product-price"><i class="bi bi-tag-fill me-1"></i>Consultar precio</div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cart flex-fill" onclick="addToCart('Collar Perlas Naturales')"><i class="bi bi-bag-plus me-1"></i>Agregar</button>
+                  <button class="btn-view" onclick="openWhatsApp(WA_MESSAGES.tienda)"><i class="bi bi-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section style="padding:0 0 5rem">
+  <div class="container">
+    <div class="promo-banner">
+      <div class="badge-pk" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff;margin-bottom:1rem"><i class="bi bi-lightning-charge-fill me-1"></i>Oferta especial</div>
+      <h2 style="font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:0.75rem">Hasta 40% de descuento</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:1.05rem;margin-bottom:2rem">En toda la coleccion de temporada. Solo por tiempo limitado.</p>
+      <button class="btn-pk" style="background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.5)" onclick="openWhatsApp(WA_MESSAGES.tienda)">
+        <i class="bi bi-whatsapp me-1"></i>Aprovechar oferta
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Clientes que <span style="color:#f472b6">nos aman</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-tienda">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.2rem">"La calidad de las prendas es increible. El vestido que compre fue el centro de atencion en la fiesta. Definitivamente volvere a comprar."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&q=80" alt="Cliente" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Valentina Cruz</div><div style="color:var(--text-secondary);font-size:0.78rem">Cliente frecuente</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-tienda">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.2rem">"Excelente atencion y envio rapidisimo. Las prendas llegaron perfectamente empacadas y la calidad supero mis expectativas. 100% recomendado."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=80" alt="Cliente" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Isabella Mora</div><div style="color:var(--text-secondary);font-size:0.78rem">Compradora verificada</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-tienda">
+          <div style="color:#f59e0b;margin-bottom:1rem"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.2rem">"Los accesorios son de primera calidad. El bolso de cuero que compre parece de boutique de lujo. Los precios son muy justos para la calidad que ofrecen."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=60&q=80" alt="Cliente" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+            <div><div style="font-weight:700;font-size:0.88rem">Natalia Rios</div><div style="color:var(--text-secondary);font-size:0.78rem">Influencer de moda</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="newsletter-section">
+      <div class="badge-pk" style="margin-bottom:1rem"><i class="bi bi-envelope-heart-fill me-1"></i>Newsletter</div>
+      <h3 style="font-size:1.8rem;font-weight:800;margin-bottom:0.75rem">Suscribete y recibe <span style="color:#f472b6">ofertas exclusivas</span></h3>
+      <p style="color:var(--text-secondary);margin-bottom:2rem">Primero en enterarte de nuevas colecciones, descuentos y eventos especiales.</p>
+      <div style="display:flex;gap:0;max-width:420px;margin:0 auto">
+        <input type="email" placeholder="tu@email.com" style="flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(233,30,140,0.4);border-right:none;color:#fff;padding:0.85rem 1.2rem;border-radius:50px 0 0 50px;font-family:'Poppins',sans-serif;font-size:0.9rem">
+        <button class="btn-pk" style="border-radius:0 50px 50px 0;padding:0.85rem 1.5rem" onclick="openWhatsApp(WA_MESSAGES.tienda)">Suscribir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART OFFCANVAS -->
+<div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header" style="border-bottom:1px solid rgba(233,30,140,0.2)">
+    <h5 class="offcanvas-title" style="font-weight:700"><i class="bi bi-bag-fill me-2" style="color:#f472b6"></i>Mi Carrito</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItems"><p style="color:var(--text-secondary);text-align:center;margin-top:2rem"><i class="bi bi-bag" style="font-size:2rem;display:block;margin-bottom:0.75rem"></i>Tu carrito esta vacio</p></div>
+    <div id="cartFooter" style="display:none;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(233,30,140,0.2)">
+      <button class="btn-pk w-100 justify-content-center" onclick="checkoutWhatsApp()"><i class="bi bi-whatsapp me-2"></i>Pedir por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 start-0 p-3" style="z-index:2000">
+  <div id="cartToast" class="toast align-items-center" style="background:var(--bg-card);border:1px solid rgba(233,30,140,0.4);color:#fff" role="alert">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-bag-check-fill me-2" style="color:#f472b6"></i><span id="toastMsg">Producto agregado</span></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-giotech">
+  <div class="container">
+    <div class="mb-2">
+      <button type="button" class="footer-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ampliar logo oficial de GioTech">
+        <img src="../image/logo_giotech.png" alt="GioTech - Soluciones Tecnológicas" class="footer-logo-img">
+      </button>
+    </div>
+    <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" class="footer-signature-img">
+    <p class="footer-text mt-2">Desarrollo Web &middot; Aplicaciones &middot; Soporte Técnico &middot; Videovigilancia &middot; Soluciones Tecnológicas</p>
+    <p class="footer-text">GioTech — Soluciones Tecnológicas &copy; <span class="footer-year"></span></p>
+    <div class="mt-3 d-flex gap-4 justify-content-center flex-wrap">
+      <a href="../index.html" class="footer-link" style="color:var(--text-accent)"><i class="bi bi-house-fill me-1"></i>Inicio</a>
+      <a href="#" class="footer-link" data-wa="general" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 320 375 3954</a>
+      <a href="#" class="footer-link" data-wa="general" data-wa-num="secondary" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 310 483 9052</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGO OFICIAL -->
+<div class="modal fade" id="logoModal" tabindex="-1" aria-labelledby="logoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:520px">
+    <div class="modal-content modal-giotech-content">
+      <div class="modal-header modal-giotech-header">
+        <div>
+          <h5 class="modal-title" id="logoModalLabel" style="font-weight:800;font-size:1.1rem">GioTech — Soluciones Tecnológicas</h5>
+          <div style="color:var(--text-secondary);font-size:0.82rem">George Moreno &middot; Ingeniero de Sistemas</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body modal-giotech-body">
+        <img src="../image/logo_giotech.png" alt="Logo oficial GioTech" style="max-width:100%;max-height:240px;width:auto;filter:drop-shadow(0 0 24px rgba(139,92,246,0.45))">
+        <div class="mt-4 pt-3" style="border-top:1px solid rgba(139,92,246,0.18)">
+          <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" style="max-width:260px;width:100%;height:auto">
+        </div>
+      </div>
+      <div class="modal-footer modal-giotech-footer">
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general" data-bs-dismiss="modal"><i class="bi bi-whatsapp"></i>Contactar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="whatsapp-float" data-wa="general" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir chat con Georgina, asesora virtual"><i class="bi bi-chat-heart-fill"></i></button>
+<div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat con Georgina, asesora virtual">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar"><i class="bi bi-person-hearts"></i></div>
+      <div><div class="chatbot-name">Georgina</div><div class="chatbot-status">Asesora virtual &middot; GioTech</div></div>
+    </div>
+    <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Cerrar chat"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/whatsapp.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/chatbot.js"></script>
+
+<script>
+var cart = [];
+function addToCart(name) {
+  cart.push(name);
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('toastMsg').textContent = name + ' agregado al carrito';
+  var toast = new bootstrap.Toast(document.getElementById('cartToast'));
+  toast.show();
+  renderCart();
+}
+function renderCart() {
+  var el = document.getElementById('cartItems');
+  var footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    el.innerHTML = '<p style="color:var(--text-secondary);text-align:center;margin-top:2rem"><i class="bi bi-bag" style="font-size:2rem;display:block;margin-bottom:0.75rem"></i>Tu carrito esta vacio</p>';
+    footer.style.display = 'none';
+  } else {
+    var counts = {};
+    cart.forEach(function(i){ counts[i] = (counts[i]||0)+1; });
+    el.innerHTML = Object.keys(counts).map(function(name){
+      return '<div class="cart-item"><div class="d-flex justify-content-between align-items-center"><div><div style="font-weight:600;font-size:0.9rem">'+name+'</div><div style="color:var(--text-secondary);font-size:0.8rem">Cantidad: '+counts[name]+'</div></div><button onclick="removeFromCart(\''+name+'\')" style="background:none;border:none;color:#f472b6;cursor:pointer"><i class="bi bi-trash3"></i></button></div></div>';
+    }).join('');
+    footer.style.display = 'block';
+  }
+}
+function removeFromCart(name) {
+  var idx = cart.indexOf(name);
+  if (idx > -1) cart.splice(idx, 1);
+  document.getElementById('cartCount').textContent = cart.length;
+  renderCart();
+}
+function checkoutWhatsApp() {
+  var msg = 'Hola, quiero hacer un pedido en LUXE Fashion:\n\n';
+  var counts = {};
+  cart.forEach(function(i){ counts[i] = (counts[i]||0)+1; });
+  Object.keys(counts).forEach(function(name){ msg += '- ' + name + ' x' + counts[name] + '\n'; });
+  msg += '\nPor favor indicarme disponibilidad y precio.';
+  openWhatsApp(msg);
+}
+</script>
+</body>
+</html>

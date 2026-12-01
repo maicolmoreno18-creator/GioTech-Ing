@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Restaurante y Menú Digital | GioTech - Soluciones Tecnológicas</title>
+  <meta name="description" content="Demo interactivo para restaurante con menú digital, reservas y pedidos por WhatsApp por GioTech.">
+  <meta name="theme-color" content="#060b1a">
+  <link rel="icon" type="image/png" href="../image/logo_icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    :root { --am:#d4a017; --dk2:#1a0a00; --am-light:rgba(212,160,23,0.15); }
+    .hero-rest {
+      min-height:100vh;
+      background:linear-gradient(135deg,rgba(26,10,0,0.88) 0%,rgba(50,20,0,0.82) 100%),
+                 url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80') center/cover no-repeat;
+      display:flex; align-items:center; padding:7rem 0 5rem;
+    }
+    .badge-am { background:var(--am-light); border:1px solid rgba(212,160,23,0.4); color:#fbbf24; padding:0.4rem 1.2rem; border-radius:50px; font-size:0.85rem; font-weight:600; display:inline-block; margin-bottom:1.5rem; }
+    .btn-am { background:linear-gradient(135deg,#d4a017,#f0b429); border:none; color:#1a0a00; font-weight:700; padding:0.85rem 2.2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-am:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(212,160,23,0.5); color:#1a0a00; }
+    .btn-am-outline { background:transparent; border:2px solid #d4a017; color:#fbbf24; font-weight:600; padding:0.8rem 2rem; border-radius:50px; transition:all 0.3s; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-family:'Poppins',sans-serif; }
+    .btn-am-outline:hover { background:#d4a017; color:#1a0a00; transform:translateY(-2px); }
+    .menu-card { background:var(--bg-card); border:1px solid rgba(212,160,23,0.15); border-radius:16px; overflow:hidden; transition:all 0.3s; height:100%; }
+    .menu-card:hover { border-color:#d4a017; transform:translateY(-6px); box-shadow:0 20px 40px rgba(212,160,23,0.15); }
+    .menu-img { width:100%; height:200px; object-fit:cover; }
+    .menu-body { padding:1.2rem; }
+    .menu-name { font-weight:700; font-size:0.95rem; margin-bottom:0.4rem; }
+    .menu-desc { color:var(--text-secondary); font-size:0.82rem; line-height:1.5; margin-bottom:1rem; }
+    .nav-tabs-am .nav-link { color:var(--text-secondary); border:none; border-bottom:2px solid transparent; padding:0.75rem 1.5rem; font-weight:600; background:transparent; transition:all 0.3s; }
+    .nav-tabs-am .nav-link.active { color:#fbbf24; border-bottom-color:#d4a017; background:transparent; }
+    .nav-tabs-am .nav-link:hover { color:#fbbf24; }
+    .nav-tabs-am { border-bottom:1px solid rgba(212,160,23,0.2); }
+    .gallery-img { width:100%; object-fit:cover; border-radius:12px; transition:all 0.3s; cursor:pointer; }
+    .gallery-img:hover { transform:scale(1.03); box-shadow:0 10px 30px rgba(212,160,23,0.2); }
+    .form-rest { background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.3); color:#fff; border-radius:10px; padding:0.75rem 1rem; width:100%; font-family:'Poppins',sans-serif; transition:border-color 0.3s; }
+    .form-rest:focus { outline:none; border-color:#d4a017; box-shadow:0 0 0 3px rgba(212,160,23,0.15); background:rgba(255,255,255,0.07); color:#fff; }
+    .form-rest::placeholder { color:rgba(255,255,255,0.35); }
+    .form-rest option { background:var(--bg-card); }
+    .hours-table th { background:rgba(212,160,23,0.1); color:#fbbf24; font-weight:600; border-color:rgba(212,160,23,0.2); }
+    .hours-table td { border-color:rgba(255,255,255,0.06); color:var(--text-secondary); }
+    .hours-table tr:hover td { background:rgba(212,160,23,0.05); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-giotech" aria-label="Navegación principal">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="navbar-brand-group">
+        <button type="button" class="navbar-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ver logo oficial de GioTech">
+          <img src="../image/logo_icon.png" alt="Isotipo GioTech" class="navbar-logo-img">
+        </button>
+        <a href="../index.html" class="navbar-brand-link">
+          <span class="navbar-brand-text">Gio<span>Tech</span></span>
+          <span class="navbar-brand-sub">Soluciones Tecnológicas</span>
+        </a>
+      </div>
+      <!-- Enlaces desktop -->
+      <div class="d-none d-lg-flex gap-2 align-items-center flex-shrink-0">
+        <a href="../index.html#servicios" class="nav-link-custom">Servicios</a>
+        <a href="../index.html#demos" class="nav-link-custom">Demos Web</a>
+        <a href="../index.html#cotizador" class="nav-link-custom">Cotizar</a>
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general"><i class="bi bi-whatsapp"></i>WhatsApp</button>
+      </div>
+      <!-- Controles móviles -->
+      <div class="d-flex d-lg-none align-items-center">
+        <button class="navbar-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navMobile" aria-controls="navMobile" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Menú móvil desplegable -->
+    <div class="collapse" id="navMobile">
+      <div class="navbar-mobile-menu">
+        <a href="../index.html#servicios" class="navbar-mobile-link"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Servicios</a>
+        <a href="../index.html#demos" class="navbar-mobile-link"><i class="bi bi-laptop me-2"></i>Demos Web</a>
+        <a href="../index.html#cotizador" class="navbar-mobile-link"><i class="bi bi-chat-dots-fill me-2"></i>Cotizar</a>
+        <div class="pt-2 pb-1">
+          <button type="button" class="btn-whatsapp w-100" data-wa="general"><i class="bi bi-whatsapp"></i>Contactar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- DEMO BANNER -->
+<div class="container mt-4">
+  <div class="demo-banner">
+    <div class="demo-banner-text"><i class="bi bi-eye-fill me-2" style="color:var(--accent-blue)"></i><strong>Demo:</strong> Asi se veria tu pagina de restaurante profesional</div>
+    <button class="btn-whatsapp" onclick="openWhatsApp(WA_MESSAGES.restaurante)" style="padding:0.5rem 1.2rem;font-size:0.85rem"><i class="bi bi-whatsapp me-1"></i>Quiero una igual</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-rest">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <div class="badge-am"><i class="bi bi-award-fill me-1"></i>Desde 1998 — Tradicion y sabor</div>
+        <h1 style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem">
+          La Brasa <span style="color:#fbbf24">Dorada</span>
+        </h1>
+        <p style="font-size:1.15rem;color:rgba(255,255,255,0.75);margin-bottom:0.75rem;font-style:italic">"Donde cada plato cuenta una historia"</p>
+        <p style="font-size:1rem;color:var(--text-secondary);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto">
+          Carnes a la brasa, mariscos frescos y sabores autenticos en un ambiente acogedor. La mejor experiencia gastronomica de la ciudad.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="#menu" class="btn-am"><i class="bi bi-journal-text me-1"></i>Ver Menu</a>
+          <a href="#reservas" class="btn-am-outline"><i class="bi bi-calendar-check me-1"></i>Reservar Mesa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MENU -->
+<section style="padding:5rem 0" id="menu">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="badge-am"><i class="bi bi-journal-text me-1"></i>Nuestra carta</div>
+      <h2 class="section-title">Menu <span style="color:#fbbf24">La Brasa Dorada</span></h2>
+    </div>
+    <ul class="nav nav-tabs-am justify-content-center mb-4" id="menuTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#entradas" type="button"><i class="bi bi-egg-fried me-1"></i>Entradas</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#principales" type="button"><i class="bi bi-fire me-1"></i>Platos Principales</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#postres" type="button"><i class="bi bi-cake2-fill me-1"></i>Postres</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bebidas" type="button"><i class="bi bi-cup-straw me-1"></i>Bebidas</button></li>
+    </ul>
+    <div class="tab-content">
+      <!-- ENTRADAS -->
+      <div class="tab-pane fade show active" id="entradas">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=400&q=80" alt="Entrada" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Ceviche de Camaron</div>
+                <div class="menu-desc">Camarones frescos marinados en limon, cilantro, cebolla morada y aji picante.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Ceviche de Camaron en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400&q=80" alt="Entrada" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Patacones con Hogao</div>
+                <div class="menu-desc">Platano verde frito dos veces, acompanado de hogao casero y guacamole fresco.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Patacones con Hogao en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Entrada" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Sopa de Tomate</div>
+                <div class="menu-desc">Crema de tomate artesanal con albahaca fresca, croutons y aceite de oliva extra virgen.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Sopa de Tomate en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Entrada" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Tabla de Quesos</div>
+                <div class="menu-desc">Seleccion de quesos artesanales con mermelada de higos, nueces y pan tostado.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Tabla de Quesos en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- PRINCIPALES -->
+      <div class="tab-pane fade" id="principales">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558030006-450675393462?w=400&q=80" alt="Principal" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Churrasco Especial</div>
+                <div class="menu-desc">400g de lomo fino a la brasa con chimichurri casero, papas rusticas y ensalada.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Churrasco Especial en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=400&q=80" alt="Principal" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Salmon a la Plancha</div>
+                <div class="menu-desc">Filete de salmon atlantico con salsa de maracuya, arroz basmati y vegetales salteados.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Salmon a la Plancha en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Principal" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Pollo a la Brasa</div>
+                <div class="menu-desc">Pollo entero marinado 24h con especias secretas, acompanado de papas fritas y aji.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Pollo a la Brasa en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt="Principal" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Bandeja Paisa</div>
+                <div class="menu-desc">El plato emblematico colombiano: frijoles, arroz, chicharron, carne molida, chorizo y mas.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Bandeja Paisa en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- POSTRES -->
+      <div class="tab-pane fade" id="postres">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt="Postre" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Tres Leches Clasico</div>
+                <div class="menu-desc">Bizcocho esponjoso bañado en tres tipos de leche con crema chantilly y canela.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Tres Leches en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80" alt="Postre" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Brownie con Helado</div>
+                <div class="menu-desc">Brownie de chocolate belga tibio con helado de vainilla artesanal y salsa de caramelo.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Brownie con Helado en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=80" alt="Postre" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Flan de Coco</div>
+                <div class="menu-desc">Flan cremoso de coco con caramelo dorado y coco rallado tostado. Receta de la abuela.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Flan de Coco en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="Postre" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Crepes de Fresas</div>
+                <div class="menu-desc">Crepes finas con fresas frescas, crema batida y salsa de chocolate blanco.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Crepes de Fresas en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- BEBIDAS -->
+      <div class="tab-pane fade" id="bebidas">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="Bebida" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Limonada de Coco</div>
+                <div class="menu-desc">Limonada natural con leche de coco, hielo y menta fresca. Refrescante y tropical.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Limonada de Coco en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&q=80" alt="Bebida" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Jugo Natural</div>
+                <div class="menu-desc">Jugos de frutas tropicales: mango, maracuya, guanabana, lulo o mora. Recien exprimidos.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Jugo Natural en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Bebida" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Cafe Especial</div>
+                <div class="menu-desc">Cafe de origen colombiano preparado en metodos especiales: V60, Chemex o espresso.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Cafe Especial en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="menu-card">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" alt="Bebida" class="menu-img">
+              <div class="menu-body">
+                <div class="menu-name">Cocteles Artesanales</div>
+                <div class="menu-desc">Mojito, Pina Colada, Margarita y mas. Preparados con ingredientes frescos y licores premium.</div>
+                <button class="btn-am w-100 justify-content-center" style="font-size:0.82rem;padding:0.5rem" onclick="openWhatsApp('Hola, quiero pedir Cocteles en La Brasa Dorada')"><i class="bi bi-whatsapp me-1"></i>Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CHEF -->
+<section style="padding:5rem 0;background:var(--bg-secondary)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&q=80" alt="Chef" style="width:100%;border-radius:20px;object-fit:cover;height:420px;border:2px solid rgba(212,160,23,0.3)">
+      </div>
+      <div class="col-lg-7">
+        <div class="badge-am"><i class="bi bi-person-badge-fill me-1"></i>Nuestra historia</div>
+        <h2 class="section-title">Mas de <span style="color:#fbbf24">25 anos</span> de tradicion</h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#d4a017,#f0b429);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem">
+          La Brasa Dorada nacio en 1998 de la mano del Chef Carlos Mendoza, quien aprendio los secretos de la cocina colombiana de su abuela en el campo antioqueno. Con el sueno de llevar esos sabores autenticos a la ciudad, abrio las puertas de este restaurante que hoy es un referente gastronomico.
+        </p>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:2rem">
+          Cada plato es preparado con ingredientes frescos de productores locales, respetando las recetas tradicionales pero con un toque de creatividad moderna que sorprende a cada comensal.
+        </p>
+        <div class="row g-3">
+          <div class="col-4 text-center">
+            <div style="font-size:2rem;font-weight:800;color:#fbbf24">25+</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem">Anos de historia</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-size:2rem;font-weight:800;color:#d4a017">50K+</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem">Clientes felices</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-size:2rem;font-weight:800;color:#fbbf24">4.9</div>
+            <div style="color:var(--text-secondary);font-size:0.8rem">Calificacion</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-am"><i class="bi bi-images me-1"></i>Galeria</div>
+      <h2 class="section-title">Momentos <span style="color:#fbbf24">deliciosos</span></h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+      <div class="col-6 col-md-4"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80" alt="Galeria" class="gallery-img" style="height:200px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section style="padding:5rem 0;background:var(--bg-secondary)" id="reservas">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <div class="badge-am"><i class="bi bi-calendar-check-fill me-1"></i>Reservas</div>
+        <h2 class="section-title">Reserva tu <span style="color:#fbbf24">mesa</span></h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#d4a017,#f0b429);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:2rem">Asegura tu lugar en La Brasa Dorada. Recomendamos reservar con al menos 24 horas de anticipacion, especialmente los fines de semana.</p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:44px;height:44px;background:var(--am-light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fbbf24;font-size:1.2rem;flex-shrink:0"><i class="bi bi-telephone-fill"></i></div>
+            <div><div style="font-weight:600;font-size:0.9rem">Reservas</div><div style="color:var(--text-secondary);font-size:0.85rem">+57 320 375 3954 / +57 310 483 9052</div></div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:44px;height:44px;background:var(--am-light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fbbf24;font-size:1.2rem;flex-shrink:0"><i class="bi bi-geo-alt-fill"></i></div>
+            <div><div style="font-weight:600;font-size:0.9rem">Ubicacion</div><div style="color:var(--text-secondary);font-size:0.85rem">Calle 85 #15-32, Bogota</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div style="background:var(--bg-card);border:1px solid rgba(212,160,23,0.25);border-radius:20px;padding:2.5rem">
+          <h5 style="font-weight:700;margin-bottom:1.5rem">Formulario de reserva</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem;display:block">Nombre completo</label>
+              <input type="text" class="form-rest" placeholder="Tu nombre" id="resNombre">
+            </div>
+            <div class="col-md-6">
+              <label style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem;display:block">Telefono</label>
+              <input type="tel" class="form-rest" placeholder="+57 300 000 0000" id="resTel">
+            </div>
+            <div class="col-md-6">
+              <label style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem;display:block">Fecha</label>
+              <input type="date" class="form-rest" id="resFecha">
+            </div>
+            <div class="col-md-6">
+              <label style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem;display:block">Hora</label>
+              <select class="form-rest" id="resHora">
+                <option value="">Seleccionar hora</option>
+                <option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option>
+                <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem;display:block">Numero de personas</label>
+              <select class="form-rest" id="resPersonas">
+                <option value="">Seleccionar</option>
+                <option>1 persona</option><option>2 personas</option><option>3 personas</option><option>4 personas</option>
+                <option>5 personas</option><option>6 personas</option><option>7-10 personas</option><option>Mas de 10 personas</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button class="btn-am w-100 justify-content-center" style="font-size:1rem;padding:0.9rem" onclick="reservarWhatsApp()">
+                <i class="bi bi-whatsapp me-2"></i>Confirmar Reserva por WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section style="padding:5rem 0">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <div class="badge-am"><i class="bi bi-clock-fill me-1"></i>Horarios</div>
+        <h2 class="section-title">Cuando <span style="color:#fbbf24">visitarnos</span></h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#d4a017,#f0b429);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <div class="table-responsive">
+          <table class="table hours-table">
+            <thead><tr><th>Dia</th><th>Almuerzo</th><th>Cena</th></tr></thead>
+            <tbody>
+              <tr><td>Lunes - Miercoles</td><td>12:00 - 3:00 PM</td><td>7:00 - 10:00 PM</td></tr>
+              <tr><td>Jueves - Viernes</td><td>12:00 - 3:30 PM</td><td>7:00 - 11:00 PM</td></tr>
+              <tr><td>Sabado</td><td>12:00 - 4:00 PM</td><td>7:00 - 11:30 PM</td></tr>
+              <tr><td>Domingo</td><td>12:00 - 5:00 PM</td><td style="color:rgba(255,255,255,0.3)">Cerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="badge-am"><i class="bi bi-geo-alt-fill me-1"></i>Ubicacion</div>
+        <h2 class="section-title">Como <span style="color:#fbbf24">llegar</span></h2>
+        <div style="width:60px;height:4px;background:linear-gradient(90deg,#d4a017,#f0b429);border-radius:2px;margin:0.75rem 0 1.5rem"></div>
+        <div style="background:var(--bg-card);border:1px solid rgba(212,160,23,0.2);border-radius:16px;padding:2rem">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-geo-alt-fill" style="color:#fbbf24;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Direccion</div><div style="color:var(--text-secondary);font-size:0.9rem">Calle 85 #15-32, Zona Rosa, Bogota D.C.</div></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-car-front-fill" style="color:#fbbf24;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Parqueadero</div><div style="color:var(--text-secondary);font-size:0.9rem">Parqueadero propio disponible. Valet parking los fines de semana.</div></div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-bus-front-fill" style="color:#fbbf24;font-size:1.3rem;flex-shrink:0;margin-top:0.1rem"></i>
+            <div><div style="font-weight:600;margin-bottom:0.25rem">Transporte publico</div><div style="color:var(--text-secondary);font-size:0.9rem">Estacion Transmilenio Calle 85 a 3 minutos caminando.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-giotech">
+  <div class="container">
+    <div class="mb-2">
+      <button type="button" class="footer-logo-btn" data-bs-toggle="modal" data-bs-target="#logoModal" aria-label="Ampliar logo oficial de GioTech">
+        <img src="../image/logo_giotech.png" alt="GioTech - Soluciones Tecnológicas" class="footer-logo-img">
+      </button>
+    </div>
+    <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" class="footer-signature-img">
+    <p class="footer-text mt-2">Desarrollo Web &middot; Aplicaciones &middot; Soporte Técnico &middot; Videovigilancia &middot; Soluciones Tecnológicas</p>
+    <p class="footer-text">GioTech — Soluciones Tecnológicas &copy; <span class="footer-year"></span></p>
+    <div class="mt-3 d-flex gap-4 justify-content-center flex-wrap">
+      <a href="../index.html" class="footer-link" style="color:var(--text-accent)"><i class="bi bi-house-fill me-1"></i>Inicio</a>
+      <a href="#" class="footer-link" data-wa="general" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 320 375 3954</a>
+      <a href="#" class="footer-link" data-wa="general" data-wa-num="secondary" style="color:var(--text-link-wa)"><i class="bi bi-whatsapp me-1"></i>+57 310 483 9052</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGO OFICIAL -->
+<div class="modal fade" id="logoModal" tabindex="-1" aria-labelledby="logoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:520px">
+    <div class="modal-content modal-giotech-content">
+      <div class="modal-header modal-giotech-header">
+        <div>
+          <h5 class="modal-title" id="logoModalLabel" style="font-weight:800;font-size:1.1rem">GioTech — Soluciones Tecnológicas</h5>
+          <div style="color:var(--text-secondary);font-size:0.82rem">George Moreno &middot; Ingeniero de Sistemas</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body modal-giotech-body">
+        <img src="../image/logo_giotech.png" alt="Logo oficial GioTech" style="max-width:100%;max-height:240px;width:auto;filter:drop-shadow(0 0 24px rgba(139,92,246,0.45))">
+        <div class="mt-4 pt-3" style="border-top:1px solid rgba(139,92,246,0.18)">
+          <img src="../image/logo_george.png" alt="George Moreno - Ingeniero de Sistemas" style="max-width:260px;width:100%;height:auto">
+        </div>
+      </div>
+      <div class="modal-footer modal-giotech-footer">
+        <button type="button" class="btn-primary-giotech btn-sm-pill" data-wa="general" data-bs-dismiss="modal"><i class="bi bi-whatsapp"></i>Contactar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="whatsapp-float" data-wa="general" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir chat con Georgina, asesora virtual"><i class="bi bi-chat-heart-fill"></i></button>
+<div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat con Georgina, asesora virtual">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar"><i class="bi bi-person-hearts"></i></div>
+      <div><div class="chatbot-name">Georgina</div><div class="chatbot-status">Asesora virtual &middot; GioTech</div></div>
+    </div>
+    <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Cerrar chat"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/whatsapp.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/chatbot.js"></script>
+
+<script>
+function reservarWhatsApp() {
+  var nombre = document.getElementById('resNombre').value || 'No especificado';
+  var tel = document.getElementById('resTel').value || 'No especificado';
+  var fecha = document.getElementById('resFecha').value || 'No especificada';
+  var hora = document.getElementById('resHora').value || 'No especificada';
+  var personas = document.getElementById('resPersonas').value || 'No especificado';
+  var msg = 'Hola, quiero hacer una reserva en La Brasa Dorada:\n\n' +
+    'Nombre: ' + nombre + '\n' +
+    'Telefono: ' + tel + '\n' +
+    'Fecha: ' + fecha + '\n' +
+    'Hora: ' + hora + '\n' +
+    'Personas: ' + personas + '\n\n' +
+    'Por favor confirmar disponibilidad.';
+  openWhatsApp(msg);
+}
+</script>
+</body>
+</html>
